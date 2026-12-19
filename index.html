@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas - Nguyễn Quốc Kiệt</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #25483d, #071c18 75%);
+    color: #fff5d6;
+    font-family: Georgia, serif;
+}
+
+/* NỀN TUYẾT */
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 10;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 8px white;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-5vh) translateX(0) rotate(0deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(110vh) translateX(50px) rotate(360deg);
+        opacity: 0.2;
+    }
+}
+
+/* CÁC MÀN HÌNH */
+.screen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
+}
+
+.screen.active {
+    display: flex;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* MÀN HÌNH THIỆP */
+.cover-title {
+    font-size: 17px;
+    color: #e9d5a1;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.envelope {
+    position: relative;
+    width: min(340px, 85vw);
+    height: 215px;
+    background: #e9d5a1;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 30px #d5b66c55;
+    transition: 0.4s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 40px #e9c76d;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #c7a66d;
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+    border-radius: 8px;
+}
+
+.envelope::after {
+    content: "✦";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 35px;
+    color: #9c542b;
+    z-index: 2;
+}
+
+.cover-text {
+    position: absolute;
+    z-index: 3;
+    top: 65px;
+    width: 100%;
+    color: #49321f;
+    font-family: "Brush Script MT", cursive;
+    font-style: italic;
+    font-size: 27px;
+    line-height: 1.5;
+}
+
+.hint {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #e8d5aa;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.4; }
+}
+
+/* MÀN HÌNH CÂY THÔNG */
+.tree-title {
+    color: #e9d49a;
+    font-size: 27px;
+    font-family: Georgia, serif;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px gold;
+}
+
+.tree-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    width: 100%;
+}
+
+.tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: treeGlow 3s infinite alternate;
+}
+
+@keyframes treeGlow {
+    from { filter: drop-shadow(0 0 5px #b69a42); }
+    to { filter: drop-shadow(0 0 18px gold); }
+}
+
+.star {
+    font-size: 42px;
+    color: #ffe58a;
+    text-shadow: 0 0 20px gold;
+    animation: twinkle 1s infinite alternate;
+}
+
+@keyframes twinkle {
+    to { transform: scale(1.25); }
+}
+
+.tree-row {
+    color: #f6d77d;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: clamp(7px, 1.65vw, 13px);
+    line-height: 1.7;
+    white-space: nowrap;
+    text-shadow: 0 0 8px #ffd34e;
+}
+
+.trunk {
+    width: 25px;
+    height: 40px;
+    background: linear-gradient(90deg, #55301b, #a46a35, #55301b);
+    margin-top: 5px;
+}
+
+.side-button {
+    width: 135px;
+    padding: 14px 10px;
+    background: #d5b66c;
+    color: #24352a;
+    border: 1px solid #ffe9a7;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px #e4c77777;
+    transition: 0.3s;
+}
+
+.side-button:hover {
+    transform: scale(1.08);
+    background: #ffe6a2;
+}
+
+/* MÀN HÌNH LỜI CHÚC */
+.letter {
+    width: min(520px, 94vw);
+    background: linear-gradient(145deg, #fff3d5, #e6d1a5);
+    color: #493727;
+    padding: 35px 25px;
+    border: 5px double #a9874c;
+    border-radius: 8px;
+    box-shadow: 0 0 35px #e9d49a66;
+    animation: openLetter 1.2s ease;
+}
+
+@keyframes openLetter {
+    from {
+        opacity: 0;
+        transform: rotateX(-40deg) scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: rotateX(0) scale(1);
+    }
+}
+
+.letter h2 {
+    font-family: "Brush Script MT", cursive;
+    font-size: 36px;
+    color: #8b552d;
+    margin-bottom: 22px;
+}
+
+.letter p {
+    font-size: 17px;
+    line-height: 1.9;
+    text-align: left;
+}
+
+.signature {
+    margin-top: 25px;
+    text-align: right;
+    font-family: "Brush Script MT", cursive;
+    font-size: 27px;
+    color: #87572e;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.buttons button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 25px;
+    background: #c5a35d;
+    color: #26352b;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.buttons button:hover {
+    background: #ffe5a0;
+}
+
+@media (max-width: 500px) {
+    .tree-area {
+        gap: 8px;
+    }
+
+    .side-button {
+        width: 105px;
+        font-size: 12px;
+    }
+
+    .tree-row {
+        font-size: 8px;
+    }
+
+    .letter {
+        padding: 25px 18px;
+    }
+
+    .letter p {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MÀN HÌNH 1 -->
+<section class="screen active" id="cover">
+
+    <div class="cover-title">
+        ✨ MERRY CHRISTMAS ✨
+    </div>
+
+    <div class="envelope" onclick="showTree()">
+        <div class="cover-text">
+            Nguyễn Quốc Kiệt<br>
+            gửi đến bạn ❤️
+        </div>
+    </div>
+
+    <div class="hint">
+        ❄ Chạm vào chiếc thiệp để mở ❄
+    </div>
+
+</section>
+
+
+<!-- MÀN HÌNH 2 -->
+<section class="screen" id="treeScreen">
+
+    <div class="tree-title">
+        ✨ Merry Christmas ✨
+    </div>
+
+    <div class="tree-area">
+
+        <div class="tree">
+
+            <div class="star">★</div>
+
+            <div id="treeText"></div>
+
+            <div class="trunk"></div>
+
+        </div>
+
+        <button class="side-button" onclick="showLetter()">
+            💌<br><br>
+            Mở lời chúc
+        </button>
+
+    </div>
+
+    <div class="hint">
+        Một món quà nhỏ gửi đến bạn ❤️
+    </div>
+
+</section>
+
+
+<!-- MÀN HÌNH 3 -->
+<section class="screen" id="letterScreen">
+
+    <div class="letter">
+
+        <h2>Gửi bạn thân mến...</h2>
+
+        <p>
+            Chúc bạn một mùa Giáng Sinh an lành.
+            Mong rằng giữa những ngày tháng bận rộn,
+            bạn vẫn luôn tìm thấy những điều nhỏ bé
+            khiến mình mỉm cười. Mong những muộn phiền
+            sẽ hóa thành bình yên, những mong đợi sẽ
+            dần thành hiện thực và những người bạn
+            thương luôn ở bên cạnh bạn.
+        </p>
+
+        <div class="signature">
+            From Nguyễn Quốc Kiệt ❤️
+        </div>
+
+    </div>
+
+    <div class="buttons">
+        <button onclick="showTree()">🎄 Cây thông</button>
+        <button onclick="showCover()">💌 Thiệp ban đầu</button>
+    </div>
+
+</section>
+
+
+<script>
+
+// TẠO TUYẾT RƠI
+for (let i = 0; i < 110; i++) {
+
+    let snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = Math.random() > 0.5 ? "❄" : "•";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 12 + 5) + "px";
+    snow.style.animationDuration = (Math.random() * 7 + 5) + "s";
+    snow.style.animationDelay = (-Math.random() * 12) + "s";
+
+    document.body.appendChild(snow);
+}
+
+
+// TẠO CÂY THÔNG BẰNG TÊN NGUYỄN QUỐC KIỆT
+let tree = document.getElementById("treeText");
+
+let name = "NGUYỄN QUỐC KIỆT";
+
+for (let i = 1; i <= 12; i++) {
+
+    let row = document.createElement("div");
+
+    row.className = "tree-row";
+
+    let text = "";
+
+    for (let j = 0; j < i; j++) {
+        text += name + " ";
+    }
+
+    row.innerText = text;
+
+    tree.appendChild(row);
+}
+
+
+// CHUYỂN MÀN HÌNH
+function showCover() {
+
+    document.querySelectorAll(".screen").forEach(s => {
+        s.classList.remove("active");
+    });
+
+    document.getElementById("cover").classList.add("active");
+}
+
+function showTree() {
+
+    document.querySelectorAll(".screen").forEach(s => {
+        s.classList.remove("active");
+    });
+
+    document.getElementById("treeScreen").classList.add("active");
+}
+
+function showLetter() {
+
+    document.querySelectorAll(".screen").forEach(s => {
+        s.classList.remove("active");
+    });
+
+    document.getElementById("letterScreen").classList.add("active");
+}
+
+</script>
+
+</body>
+</html>
